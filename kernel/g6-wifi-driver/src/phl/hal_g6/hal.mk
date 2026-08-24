@@ -86,6 +86,7 @@ endif
 ########### HALBTC #######################################
 include $(phl_path_d1)/btc/btc.mk
 ########### HAL_RTL8852A #################################
+_HAL_IC_FILES :=
 ifeq ($(CONFIG_RTL8852A), y)
 include $(phl_path_d1)/$(IC_NAME)/rtl8852a.mk
 endif

@@ -104,7 +104,7 @@ CONFIG_RTW_ADAPTIVITY_MODE = normal
 CONFIG_SIGNAL_SCALE_MAPPING = n
 CONFIG_80211W = y
 CONFIG_REDUCE_TX_CPU_LOADING = n
-CONFIG_BR_EXT = y
+CONFIG_BR_EXT = n
 CONFIG_TDLS = n
 CONFIG_WIFI_MONITOR = n
 CONFIG_MCC_MODE = n
@@ -187,7 +187,7 @@ CONFIG_MP_VHT_HW_TX_MODE = n
 
 ###################### Platform Related #######################
 CONFIG_PLATFORM_I386_PC = n
-CONFIG_PLATFORM_RTL8198D = n
+CONFIG_PLATFORM_RTL8198D = y
 CONFIG_PLATFORM_MIPS_PON = n
 CONFIG_PLATFORM_MIPS_XDSL = n
 CONFIG_PLATFORM_ANDROID_X86 = n
@@ -872,14 +872,40 @@ endif
 ####################################################
 
 ifneq (,$(wildcard $(DRV_PATH)/phl/gen_git_info.sh))
-$(shell $(DRV_PATH)/phl/gen_git_info.sh $(DIR_LINUX)/$(subst $(DIR_LINUX),,$(DRV_PATH)))
+#$(shell $(DRV_PATH)/phl/gen_git_info.sh $(DIR_LINUX)/$(subst $(DIR_LINUX),,$(DRV_PATH)))
 endif
 include $(src)/phl/phl.mk
 
 
-obj-$(CONFIG_RTLWIFI6) := $(MODULE_NAME).o
-obj-$(CPTCFG_RTLWIFI6) := $(MODULE_NAME).o
-$(MODULE_NAME)-y = $(OBJS)
+obj-$(CONFIG_RTLWIFI6) += $(MODULE_NAME).o
+obj-$(CPTCFG_RTLWIFI6) += $(MODULE_NAME).o
+$(MODULE_NAME)-y := $(OBJS)
+
+# TODO maybe fix once
+EXTRA_CFLAGS += -Wno-error
+
+ifeq ($(CONFIG_RTL8852CE), y)
+EXTRA_CFLAGS += -DCONFIG_RTL8852CE
+endif
+ifeq ($(CONFIG_RTL8852DE), y)
+EXTRA_CFLAGS += -DCONFIG_RTL8852DE
+endif
+ifeq ($(CONFIG_RTL8832BR), y)
+EXTRA_CFLAGS += -DCONFIG_RTL8832BR
+endif
+ifeq ($(CONFIG_RTL8192XB), y)
+EXTRA_CFLAGS += -DCONFIG_RTL8192XB
+endif
+ifeq ($(CONFIG_RTW_FW_BUILTIN), y)
+EXTRA_CFLAGS += -DCONFIG_RTW_FW_BUILTIN
+endif
+
+ccflags-y += $(EXTRA_CFLAGS)
+
+#all: $(MODULE_NAME).ko
+
+$(MODULE_NAME).ko:
+	$(MAKE) ARCH=$(ARCH) CROSS_COMPILE=$(CROSS_COMPILE) -C $(KSRC) M=$(shell pwd) modules
 
 else
 

@@ -26,7 +26,8 @@ include $(INCLUDE_DIR)/package.mk
 define KernelPackage/g6-wifi-driver
 	SUBMENU:=WTF TODO MENU
 	TITLE:=G6 TODO TITLE
-	FILES:=$(PKG_BUILD_DIR)/g6_TODO.ko
+	FILES:=$(PKG_BUILD_DIR)/rtk_wifi6.ko
+	AUTOLOAD:=$(call AutoProbe,rtk_wifi6)
 # TODO correct DEPENDS
 #	DEPENDS:=@!(TARGET_x86||TARGET_bcm27xx||TARGET_octeontx)
 endef
@@ -40,10 +41,25 @@ MAKE_OPTS:= \
 	CROSS_COMPILE="$(TARGET_CROSS)" \
 	M="$(PKG_BUILD_DIR)"
 
+MODULE_CONFIG :=	\
+	CONFIG_RTLWIFI6=m	\
+	CONFIG_RTL8852CE=y	\
+	CONFIG_RTL8852DE=y	\
+	CONFIG_RTL8832BR=y	\
+	CONFIG_RTL8192XB=y	\
+	CONFIG_RTW_FW_BUILTIN=y	\
+	CONFIG_RTW_80211W_SUPPORT=y
+
+define KernelPackage/g6-wifi-driver/install
+	$(INSTALL_DIR) $(1)/etc/conf
+	$(CP) -r $(PKG_BUILD_DIR)/platform/mips_98d/rtl* $(1)/etc/conf/
+endef
+
 define Build/Compile
 	$(MAKE) -C "$(LINUX_DIR)" \
 			$(MAKE_OPTS) \
-			CONFIG_TODO_MODULE_CONFIG=m \
+			V=12 \
+			$(MODULE_CONFIG) \
 			modules
 endef
 
