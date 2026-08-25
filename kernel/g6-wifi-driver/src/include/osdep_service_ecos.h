@@ -704,13 +704,13 @@ __inline static void _set_timer(_timer *ptimer, u32 delay_time)
 __inline static void _cancel_timer(_timer *ptimer, u8 *bcancelled)
 {
 	//*bcancelled = del_timer_sync(&ptimer->timer) == 1 ? 1 : 0;
-	del_timer_sync(&ptimer->timer);
+	timer_delete_sync(&ptimer->timer);
 	*bcancelled = 1;
 }
 
 __inline static void _cancel_timer_async(_timer *ptimer)
 {
-	del_timer(&ptimer->timer);
+	timer_delete(&ptimer->timer);
 }
 
 /*work*/

@@ -2925,6 +2925,7 @@ sint validate_recv_frame(_adapter *adapter, union recv_frame *precv_frame)
 			}
 			#endif
 			if (!pattrib->amsdu){
+#ifdef CONFIG_BR_EXT
 				if (EQ_MAC_ADDR(adapter->br_mac, pattrib->src)){
 					if (adapter->registrypriv.wifi_mib.rx_loopdetect_drop) {
 						retval = _FAIL;
@@ -2944,6 +2945,7 @@ sint validate_recv_frame(_adapter *adapter, union recv_frame *precv_frame)
 #endif
 #endif
 				}
+#endif
 			}
 		} else
 			DBG_COUNTER(adapter->rx_logs.core_rx_pre_data_handled);
@@ -3818,16 +3820,20 @@ int amsdu_to_msdu(_adapter *padapter, union recv_frame *prframe)
 		if (3 == rattrib->to_fr_ds) {
 			memcpy(rattrib->src, sa, ETH_ALEN);
 			memcpy(rattrib->dst, da, ETH_ALEN);
+#ifdef CONFIG_BR_EXT
 			if (EQ_MAC_ADDR(padapter->br_mac, sa)){
 				RTW_PRINT("RX: SA is br0 mac in a4 amsdu subframe\n");
 			}else
+#endif
 				act = core_a4_rx_msdu_act_check(prframe);
 		}else
 		#endif
 		{
+#ifdef CONFIG_BR_EXT
 			if (EQ_MAC_ADDR(padapter->br_mac, sa)){
 				RTW_PRINT("RX: SA is br0 mac in a3 amsdu subframe\n");
 			}
+#endif
 		}
 
 		sub_pkt = rtw_os_alloc_msdu_pkt(prframe, da, sa

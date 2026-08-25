@@ -16,7 +16,7 @@
 
 #if MAC_AX_8852D_SUPPORT
 
-const u32 b_preld_hiq_mbid_en_l_52c[MAC_AX_P0_MBID_MAX] = {
+static const u32 b_preld_hiq_mbid_en_l_52c[MAC_AX_P0_MBID_MAX] = {
 	B_AX_PRELD_HIQ_P0_EN, B_AX_PRELD_HIQ_P0MB1_EN, B_AX_PRELD_HIQ_P0MB2_EN,
 	B_AX_PRELD_HIQ_P0MB3_EN, B_AX_PRELD_HIQ_P0MB4_EN,
 	B_AX_PRELD_HIQ_P0MB5_EN, B_AX_PRELD_HIQ_P0MB6_EN,
@@ -27,7 +27,7 @@ const u32 b_preld_hiq_mbid_en_l_52c[MAC_AX_P0_MBID_MAX] = {
 	B_AX_PRELD_HIQ_P0MB15_EN
 };
 
-const u32 b_preld_hiq_port_en_l_52c[MAC_AX_PORT_NUM] = {
+static const u32 b_preld_hiq_port_en_l_52c[MAC_AX_PORT_NUM] = {
 	B_AX_PRELD_HIQ_P0_EN, B_AX_PRELD_HIQ_P1_EN, B_AX_PRELD_HIQ_P2_EN,
 	B_AX_PRELD_HIQ_P3_EN, B_AX_PRELD_HIQ_P4_EN
 };

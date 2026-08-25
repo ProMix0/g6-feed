@@ -15,7 +15,8 @@
 #ifndef _PLTFM_OPS_LINUX_H_
 #define _PLTFM_OPS_LINUX_H_
 #include "drv_types.h"
-#include <stdarg.h>
+#include <linux/stdarg.h>
+#include <linux/dma-map-ops.h>
 
 #ifdef CONFIG_WNIC_RECYCLED_SKB
 #include "recycle_conf.h"

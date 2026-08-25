@@ -20,7 +20,8 @@
 
 #if (LINUX_VERSION_CODE >= KERNEL_VERSION(5, 10, 0))
 /* Use DMA handle function in arch/mips on usdk with kernel 5.10*/
-#define CONFIG_RTW_VM_CACHE_HANDLING
+// Used functions not exposed to kernel
+//#define CONFIG_RTW_VM_CACHE_HANDLING
 #endif
 
 #ifdef __MIPSEB__
@@ -30,7 +31,7 @@
 #endif
 
 /* Enable FleetConntrack packet forwarding to speed up wlan to eth */
-#define CONFIG_RTW_FC_FASTFWD
+//#define CONFIG_RTW_FC_FASTFWD
 
 /* MBSSID/VAP support */
 #ifndef CONFIG_RTW_SUPPORT_MBSSID_VAP

@@ -594,6 +594,7 @@ s32 core_rxsc_apply_shortcut(_adapter *adapter, union recv_frame *prframe)
 			if(adapter->registrypriv.wifi_mib.a4_enable == 1) {
 				if (pkt) {
 					ehdr = (struct ethhdr *)pkt->data;
+#ifdef CONFIG_BR_EXT
 					if(_rtw_memcmp(ehdr->h_source, adapter->br_mac, MAC_ADDR_LEN) == _TRUE) {
 #ifdef RTW_CORE_PKT_TRACE
 						if(adapter->pkt_trace_enable)
@@ -602,6 +603,7 @@ s32 core_rxsc_apply_shortcut(_adapter *adapter, union recv_frame *prframe)
 						status = CORE_RX_DROP;
 						goto exit_shortcut;
 					}
+#endif
 				}
 			}
 		}

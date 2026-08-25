@@ -870,11 +870,13 @@ int rtl_wfo_fc_lb_check(_adapter *padapter, struct net_device *dev, struct sk_bu
 		return _TRUE;
 	}
 #endif
+#ifdef CONFIG_BR_EXT
 	if (EQ_MAC_ADDR(padapter->br_mac, pkt->data + ETH_ALEN)) {
 		RTW_DBG("%s: interface %s, source addr: %pM, equals br0 mac\n",
 			__func__, dev->name, pkt->data + ETH_ALEN);
 		return _TRUE;
 	}
+#endif
 
 	if (padapter && IS_MCAST(pkt->data)) {
 		ret = rtw_check_a4_loop_entry(padapter, pkt->data + ETH_ALEN);

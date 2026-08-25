@@ -1334,6 +1334,7 @@ void rtw_os_recv_indicate_pkt(_adapter *padapter, struct sk_buff *pkt,
 		{
 			if(padapter->registrypriv.wifi_mib.a4_enable == 1)
 			{
+#if CONFIG_BR_EXT
 				if(_rtw_memcmp(ehdr->h_source, padapter->br_mac, MAC_ADDR_LEN) == _TRUE)
 				{
 #ifdef RTW_CORE_PKT_TRACE
@@ -1342,6 +1343,7 @@ void rtw_os_recv_indicate_pkt(_adapter *padapter, struct sk_buff *pkt,
 #endif
 					goto drop;
 				}
+#endif
 			}
 		}
 #endif

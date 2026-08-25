@@ -792,7 +792,7 @@ u64 rtw_division64(u64 x, u64 y)
 inline u32 rtw_random32(void)
 {
 #if (LINUX_VERSION_CODE >= KERNEL_VERSION(3, 8, 0))
-	return prandom_u32();
+	return get_random_u32();
 #elif (LINUX_VERSION_CODE <= KERNEL_VERSION(2, 6, 18))
 	u32 random_int;
 	get_random_bytes(&random_int , 4);
@@ -852,7 +852,7 @@ void rtw_init_os_handler(struct dvobj_priv *dvobj, struct rtw_os_handler *handle
 	    && (handler->task_data.csd.func == NULL)) {
 		handler->task_data.csd.func = _schedule_tasklet_handler;
 		handler->task_data.csd.info = &handler->task;
-		smp_store_release(&handler->task_data.csd.flags, 0);
+		//smp_store_release(&handler->task_data.csd.flags, 0);
 	}
 }
 

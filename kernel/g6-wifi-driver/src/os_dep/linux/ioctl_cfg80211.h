@@ -356,8 +356,8 @@ void rtw_cfg80211_external_auth_request(_adapter *padapter, union recv_frame *rf
 void rtw_cfg80211_external_auth_status(struct wiphy *wiphy, struct net_device *dev,
 	struct rtw_external_auth_params *params);
 
-int cfg80211_rtw_set_antenna(struct wiphy *wiphy, u32 tx_ant, u32 rx_ant);
-int cfg80211_rtw_get_antenna(struct wiphy *wiphy, u32 *tx_ant, u32 *rx_ant);
+//int cfg80211_rtw_set_antenna(struct wiphy *wiphy, u32 tx_ant, u32 rx_ant);
+//int cfg80211_rtw_get_antenna(struct wiphy *wiphy, u32 *tx_ant, u32 *rx_ant);
 
 int rtw_cfg80211_set_mgnt_wpsp2pie(struct net_device *net, char *buf, int len, int type);
 
