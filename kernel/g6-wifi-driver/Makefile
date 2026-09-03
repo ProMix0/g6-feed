@@ -11,6 +11,8 @@ include $(INCLUDE_DIR)/kernel.mk
 PKG_NAME:=g6-wifi-driver
 PKG_RELEASE:=1
 
+PKG_BUILD_PARALLEL:=1
+
 #PKG_SOURCE_PROTO:=git
 #PKG_SOURCE_URL:=https://github.com/jclehner/mtd-rw
 #PKG_SOURCE_DATE:=2021-02-28
@@ -56,7 +58,7 @@ define KernelPackage/g6-wifi-driver/install
 endef
 
 define Build/Compile
-	$(MAKE) -C "$(LINUX_DIR)" \
+	$(MAKE) -C "$(LINUX_DIR)" $(PKG_JOBS) \
 			$(MAKE_OPTS) \
 			V=12 \
 			$(MODULE_CONFIG) \
