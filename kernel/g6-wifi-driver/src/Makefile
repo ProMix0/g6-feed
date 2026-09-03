@@ -130,7 +130,8 @@ CONFIG_WIFI_6 = y
 RTW_PHL_RX = y
 RTW_PHL_TX = y
 RTW_PHL_BCN = y
-DIRTY_FOR_WORK = y
+# Enables RTL8814 probing (b814), but nothing more
+DIRTY_FOR_WORK = n
 
 CONFIG_DRV_FAKE_AP = n
 
