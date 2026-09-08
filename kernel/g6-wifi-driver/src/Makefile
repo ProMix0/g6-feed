@@ -900,6 +900,9 @@ endif
 ifeq ($(CONFIG_RTW_FW_BUILTIN), y)
 EXTRA_CFLAGS += -DCONFIG_RTW_FW_BUILTIN
 endif
+ifneq ($(CONFIG_RTW_FW_BUILTIN), )
+EXTRA_CFLAGS += -DCONFIG_RTW_2_4G_DEV="\"$(CONFIG_RTW_2_4G_DEV)\""
+endif
 
 ccflags-y += $(EXTRA_CFLAGS)
 

@@ -43,6 +43,7 @@ MAKE_OPTS:= \
 	CROSS_COMPILE="$(TARGET_CROSS)" \
 	M="$(PKG_BUILD_DIR)"
 
+# CONFIG_RTW_2_4G_DEV set to distinguish 2.4G chip (realtek shit)
 MODULE_CONFIG :=	\
 	CONFIG_RTLWIFI6=m	\
 	CONFIG_RTL8852CE=y	\
@@ -50,7 +51,8 @@ MODULE_CONFIG :=	\
 	CONFIG_RTL8832BR=y	\
 	CONFIG_RTL8192XB=y	\
 	CONFIG_RTW_FW_BUILTIN=y	\
-	CONFIG_RTW_80211W_SUPPORT=y
+	CONFIG_RTW_80211W_SUPPORT=y \
+	CONFIG_RTW_2_4G_DEV="0001:00:01.0"
 
 define KernelPackage/g6-wifi-driver/install
 	$(INSTALL_DIR) $(1)/etc/conf
