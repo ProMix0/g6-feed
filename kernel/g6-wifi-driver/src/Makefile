@@ -445,7 +445,7 @@ $(shell cp $(DRV_PATH)/autoconf_$(IC_NAME)_$(HCI_NAME)_linux.h $(DRV_PATH)/inclu
 endif
 
 # Force to rebuild rtw_debug.c to generate a new timestamp for ver_info
-$(shell rm -f $(DRV_PATH)/core/rtw_debug.o)
+#$(shell rm -f $(DRV_PATH)/core/rtw_debug.o)
 
 ########## PLATFORM MAKEFILE ##########################
 # Import platform assigned KSRC and CROSS_COMPILE
